@@ -9,15 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     name: Build Documentation and Push To Branch
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         name: Set up Node
         with:
-          node-version: '22'
-      - name: Install Yarn
-        run: npm install -g yarn
+          node-version: '24'
+          package-manager-cache: false
+      - name: Enable Corepack
+        run: npm install -g corepack --force && corepack enable
       - name: Install Dependencies
-        run: yarn
+        run: yarn install --immutable
       - name: Build Documentation
         run: yarn build:docs
       - name: Push to Branch
