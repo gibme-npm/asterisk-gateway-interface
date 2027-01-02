@@ -54,6 +54,6 @@
     "typescript-eslint": "^8.79.0"
   },
   "resolutions": {
-    "minimatch": "^11.0.8"
+    "minimatch": "^10.2.5"
   }
 }
